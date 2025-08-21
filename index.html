@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERENITY ELYSIAN WATCH - Luxury Timepieces</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Enhanced Hero Section with Parallax Images */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .parallax-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .parallax-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        .parallax-bg-1 {
+            background: url('https://images.unsplash.com/photo-1587836374828-4dbafa94cfbe?w=1920&h=1080&fit=crop') center/cover;
+            animation: parallaxScroll 20s linear infinite;
+        }
+
+        .parallax-bg-2 {
+            background: url('https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=1920&h=1080&fit=crop') center/cover;
+            opacity: 0.7;
+            animation: parallaxScroll2 15s linear infinite;
+        }
+
+        .parallax-bg-3 {
+            background: url('https://images.unsplash.com/photo-1547996160-81dfa53795e7?w=1920&h=1080&fit=crop') center/cover;
+            opacity: 0.5;
+            animation: parallaxScroll3 10s linear infinite;
+        }
+
+        @keyframes parallaxScroll {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-100px); }
+        }
+
+        @keyframes parallaxScroll2 {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-150px); }
+        }
+
+        @keyframes parallaxScroll3 {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-200px); }
+        }
+
+        /* Enhanced Hero Content */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #d4af37, #c9a96e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        /* Add the animation keyframes */
+         @keyframes titleGlow {
+         0% {
+            text-shadow: 0 0 10px #d4af37, 0 0 20px #c9a96e;
+        }
+        50% {
+            text-shadow: 0 0 20px #c9a96e, 0 0 40px #d4af37;
+        }
+        100% {
+             text-shadow: 0 0 10px #d4af37, 0 0 20px #c9a96e;
+             }
+            }
+
+
+        .hero-subtitle {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: linear-gradient(45deg, #d4af37, #b8941f);
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: ctaPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes ctaPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Enhanced Collections Section */
+        .collections {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .collection-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .collection-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .collection-card:hover .collection-image img {
+            transform: scale(1.1);
+        }
+
+        /* Enhanced Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Enhanced About Section */
+        .about {
+            position: relative;
+            padding: 150px 0;
+            color: white;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1481277542470-605612bd2d61?w=1920&h=1080&fit=crop') center/cover;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Enhanced Animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>SERENITY ELYSIAN</h1>
+                <span class="tagline">TIMELESS LUXURY</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#collections" class="nav-link">Collections</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="cart.html" class="nav-link cart-icon"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Hero Section with Parallax Images -->
+    <section id="home" class="hero">
+        <div class="parallax-container">
+            <div class="parallax-image parallax-bg-1"></div>
+            <div class="parallax-image parallax-bg-2"></div>
+            <div class="parallax-image parallax-bg-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">SERENITY ELYSIAN</h1>
+            <p class="hero-subtitle">Discover the Art of Time</p>
+            <a href="#collections" class="hero-cta">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Enhanced Collections Section -->
+    <section id="collections" class="collections">
+        <div class="container">
+            <h2 class="section-title">Curated Collections</h2>
+            <div class="collection-grid">
+                <div class="collection-card fade-in">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cfbe?w=600&h=400&fit=crop" alt="Luxury Collection">
+                    </div>
+                    <div class="collection-info">
+                        <h3>Luxury Series</h3>
+                        <p>Exquisite craftsmanship meets timeless design</p>
+                        <a href="shop.html?category=luxury" class="collection-link">View Collection →</a>
+                    </div>
+                </div>
+                <div class="collection-card fade-in">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600&h=400&fit=crop" alt="Sport Collection">
+                    </div>
+                    <div class="collection-info">
+                        <h3>Sport Chronographs</h3>
+                        <p>Performance and precision for the active lifestyle</p>
+                        <a href="shop.html?category=sport" class="collection-link">View Collection →</a>
+                    </div>
+                </div>
+                <div class="collection-card fade-in">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1547996160-81dfa53795e7?w=600&h=400&fit=crop" alt="Vintage Collection">
+                    </div>
+                    <div class="collection-info">
+                        <h3>Vintage Classics</h3>
+                        <p>Heritage pieces with stories to tell</p>
+                        <a href="shop.html?category=vintage" class="collection-link">View Collection →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Timepieces</h2>
+            <div class="product-grid">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cfbe?w=400&h=400&fit=crop" alt="Royal Oak Perpetual">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="viewProduct(1)">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Royal Oak Perpetual</h3>
+                        <p class="product-price">$85,000</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(1)">Add to Cart</button>
+                            <button class="wishlist" onclick="addToWishlist(1)">♡</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400&h=400&fit=crop" alt="Nautilus Travel">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="viewProduct(2)">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Nautilus Travel</h3>
+                        <p class="product-price">$120,000</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(2)">Add to Cart</button>
+                            <button class="wishlist" onclick="addToWishlist(2)">♡</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1547996160-81dfa53795e7?w=400&h=400&fit=crop" alt="Submariner Date">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="viewProduct(3)">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Submariner Date</h3>
+                        <p class="product-price">$45,000</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(3)">Add to Cart</button>
+                            <button class="wishlist" onclick="addToWishlist(3)">♡</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&h=400&fit=crop" alt="Speedmaster Moon">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="viewProduct(4)">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Speedmaster Moon</h3>
+                        <p class="product-price">$15,000</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(4)">Add to Cart</button>
+                            <button class="wishlist" onclick="addToWishlist(4)">♡</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&h=400&fit=crop" alt="Navitimer B01">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="viewProduct(5)">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Navitimer B01</h3>
+                        <p class="product-price">$8,500</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(5)">Add to Cart</button>
+                            <button class="wishlist" onclick="addToWishlist(5)">♡</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=400&h=400&fit=crop" alt="Reverso Classic">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="viewProduct(6)">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Reverso Classic</h3>
+                        <p class="product-price">$22,000</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(6)">Add to Cart</button>
+                            <button class="wishlist" onclick="addToWishlist(6)">♡</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Our Legacy</h2>
+                <p class="about-text">
+                    Since 1985, SERENITY ELYSIAN has been synonymous with horological excellence. 
+                    Each timepiece in our collection represents centuries of Swiss craftsmanship, 
+                    combined with contemporary innovation and timeless design.
+                </p>
+                <div class="stats">
+                    <div class="stat fade-in">
+                        <h3>35+</h3>
+                        <p>Years of Excellence</p>
+                    </div>
+                    <div class="stat fade-in">
+                        <h3>500+</h3>
+                        <p>Curated Timepieces</p>
+                    </div>
+                    <div class="stat fade-in">
+                        <h3>50+</h3>
+                        <p>Prestigious Brands</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to receive exclusive updates on new arrivals and limited editions</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SERENITY ELYSIAN</h3>
+                    <p>Timeless luxury, crafted for eternity</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="account.html">My Account</a></li>
+                        <li><a href="shipping.html">Shipping Info</a></li>
+                        <li><a href="returns.html">Returns</a></li>
+                        <li><a href="warranty.html">Warranty</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SERENITY ELYSIAN WATCH. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/email-enhanced.js"></script>
+    <script>
+        // Enhanced JavaScript for parallax effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Parallax effect for hero section
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.parallax-image');
+                
+                parallaxElements.forEach((element, index) => {
+                    const speed = 0.5 + (index * 0.1);
+                    element.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+
+            // Scroll reveal animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Newsletter form
+            document.getElementById('newsletter-form')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert('Thank you for subscribing! Check your email for confirmation.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>

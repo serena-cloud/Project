@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - SERENITY ELYSIAN WATCH</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .shop-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1587836374828-4dbafa94cfbe?w=1920') center/cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .shop-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .shop-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .shop-content {
+            padding: 60px 0;
+        }
+
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .filters-sidebar {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filters-sidebar h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .filter-group {
+            margin-bottom: 2rem;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+
+        .filter-group input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        .price-display {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .clear-filters {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .clear-filters:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        #sort-select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .load-more {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .load-more-btn {
+            padding: 1rem 2rem;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .load-more-btn:hover {
+            background: #b8941f;
+        }
+
+        @media (max-width: 768px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>SERENITY ELYSIAN</h1>
+                <span class="tagline">TIMELESS LUXURY</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#collections" class="nav-link">Collections</a></li>
+                <li><a href="shop.html" class="nav-link active">Shop</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="cart.html" class="nav-link cart-icon"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Header -->
+    <section class="shop-header">
+        <div class="container">
+            <h1>Luxury Timepieces</h1>
+            <p>Discover our curated collection of the world's finest watches</p>
+        </div>
+    </section>
+
+    <!-- Shop Content -->
+    <section class="shop-content">
+        <div class="shop-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <h3>Filter By</h3>
+                
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <label><input type="checkbox" value="luxury" class="category-filter"> Luxury</label>
+                    <label><input type="checkbox" value="sport" class="category-filter"> Sport</label>
+                    <label><input type="checkbox" value="vintage" class="category-filter"> Vintage</label>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <input type="range" id="price-range" min="0" max="200000" value="200000" step="1000">
+                    <div class="price-display">
+                        <span>$0</span>
+                        <span id="price-value">$200,000</span>
+                    </div>
+                </div>
+
+                <button class="clear-filters" onclick="clearFilters()">Clear All Filters</button>
+            </aside>
+
+            <!-- Products Grid -->
+            <main class="products-grid">
+                <div class="products-header">
+                    <p id="results-count">Showing 10 products</p>
+                    <select id="sort-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+                <div class="products-container" id="products-container">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+
+                <div class="load-more">
+                    <button class="load-more-btn" onclick="loadMoreProducts()">Load More</button>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SERENITY ELYSIAN</h3>
+                    <p>Timeless luxury, crafted for eternity</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="cart.html">My Cart</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SERENITY ELYSIAN WATCH. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Shop page JavaScript
+        const products = [
+            { id: 1, name: "Royal Oak Perpetual", price: 85000, image: "https://images.unsplash.com/photo-1587836374828-4dbafa94cfbe?w=400", category: "luxury" },
+            { id: 2, name: "Nautilus Travel", price: 120000, image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400", category: "luxury" },
+            { id: 3, name: "Submariner Date", price: 45000, image: "https://images.unsplash.com/photo-1547996160-81dfa53795e7?w=400", category: "sport" },
+            { id: 4, name: "Speedmaster Moon", price: 15000, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400", category: "vintage" },
+            { id: 5, name: "Navitimer B01", price: 8500, image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400", category: "sport" },
+            { id: 6, name: "Reverso Classic", price: 22000, image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=400", category: "luxury" },
+            { id: 7, name: "Daytona Ceramic", price: 45000, image: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=400", category: "sport" },
+            { id: 8, name: "Calatrava 5227", price: 35000, image: "https://images.unsplash.com/photo-1587836374828-4dbafa94cfbe?w=400", category: "luxury" },
+            { id: 9, name: "Seamaster 300", price: 12000, image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400", category: "vintage" },
+            { id: 10, name: "Big Bang Unico", price: 25000, image: "https://images.unsplash.com/photo-1547996160-81dfa53795e7?w=400", category: "sport" }
+        ];
+
+        function renderProducts(productsToRender = products) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            productsToRender.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-overlay">
+                            <button class="quick-view" onclick="viewProduct(${product.id})">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-price">$${product.price.toLocaleString()}</p>
+                        <div class="product-actions">
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                            <button class="wishlist" onclick="addToWishlist(${product.id})">♡</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(productCard);
+            });
+        }
+
+        function viewProduct(productId) {
+            alert(`Viewing product ${productId} - Full product page coming soon!`);
+        }
+
+        function addToCart(productId) {
+            cart.addItem(productId);
+            alert('Product added to cart!');
+        }
+
+        function addToWishlist(productId) {
+            alert('Product added to wishlist!');
+        }
+
+        function clearFilters() {
+            document.querySelectorAll('.category-filter').forEach(cb => cb.checked = false);
+            document.getElementById('price-range').value = 200000;
+            document.getElementById('price-value').textContent = '$200,000';
+            renderProducts();
+        }
+
+        // Initialize
+        renderProducts();
+
+        // Price range slider
+        const priceRange = document.getElementById('price-range');
+        const priceValue = document.getElementById('price-value');
+        priceRange.addEventListener('input', function() {
+            priceValue.textContent = '$' + parseInt(this.value).toLocaleString();
+            filterProducts();
+        });
+
+        // Category filters
+        document.querySelectorAll('.category-filter').forEach(checkbox => {
+            checkbox.addEventListener('change', filterProducts);
+        });
+
+        function filterProducts() {
+            const selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked'))
+                .map(cb => cb.value);
+            const maxPrice = parseInt(document.getElementById('price-range').value);
+
+            let filteredProducts = products;
+            
+            if (selectedCategories.length > 0) {
+                filteredProducts = filteredProducts.filter(p => selectedCategories.includes(p.category));
+            }
+            
+            filteredProducts = filteredProducts.filter(p => p.price <= maxPrice);
+            
+            renderProducts(filteredProducts);
+            document.getElementById('results-count').textContent = `Showing ${filteredProducts.length} products`;
+        }
+
+        // Sort functionality
+        document.getElementById('sort-select').addEventListener('change', function() {
+            const sortBy = this.value;
+            let sortedProducts = [...products];
+            
+            switch(sortBy) {
+                case 'price-low':
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+            }
+            
+            renderProducts(sortedProducts);
+        });
+    </script>
+</body>
+</html>
